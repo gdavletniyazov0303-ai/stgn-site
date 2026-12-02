@@ -2053,16 +2053,17 @@ function ktpParse(rows){
  rows=rows.map(r=>(r||[]).map(c=>typeof c==='number'?c:String(c??'').replace(/\s+/g,' ').trim()));
  let ti=-1,hi=-1,di=-1,hr=-1,bi=-1,gi=-1,ri=-1;
  for(let i=0;i<Math.min(rows.length,40)&&ti<0;i++){if(rows[i].filter(c=>c!=='').length<2)continue;rows[i].forEach((c,j)=>{const x=String(c).toLowerCase();
-  if(gi<0&&/мақсат|цель/.test(x)){gi=j;return}if(ri<0&&/нәтиже|результат/.test(x)){ri=j;return}if(bi<0&&/бөлім|раздел|модуль|тарау/.test(x)&&!/тақыры/.test(x)){bi=j;return}
-  if(ti<0&&/тақыры[пб]|тема|мазмұн|содержани|наименован/.test(x)&&!/саны|кол/.test(x))ti=j;if(hi<0&&/сағат|час|саны|кол/.test(x))hi=j;if(di<0&&/күні|мерзім|дата|срок|уақыты/.test(x))di=j});if(ti>=0)hr=i}
- const meta={title:'',desc:''};if(hr>0){for(let i=0;i<hr;i++){const t=rows[i].filter(c=>c!=='').join(' ').trim();if(!t)continue;if(!meta.title&&/жоспар|план|ктп/i.test(t)&&t.length<200)meta.title=t;else if(/^бағыт|^құрылым|^мақсат|^направлен|^структур/i.test(t)||t.length>70)meta.desc+=(meta.desc?' ':'')+t}}
+  if(gi<0&&/мақсат|цель|objective|\baims?\b|goal/.test(x)){gi=j;return}if(ri<0&&/нәтиже|результат|outcome|result/.test(x)){ri=j;return}if(bi<0&&/бөлім|раздел|модуль|тарау|\bunit\b|section|module|chapter/.test(x)&&!/тақыры|topic/.test(x)){bi=j;return}
+  if(ti<0&&/тақыры[пб]|тема|мазмұн|содержани|наименован|topic|theme|title|content/.test(x)&&!/саны|кол|hours/.test(x))ti=j;if(hi<0&&/сағат|час|саны|кол|hours|\bhrs\b/.test(x))hi=j;if(di<0&&/күні|мерзім|дата|срок|уақыты|\bdate\b|deadline|week/.test(x))di=j});if(ti>=0)hr=i}
+ const meta={title:'',desc:''};if(hr>0){const pre=rows.slice(0,hr).map(r=>r.filter(c=>c!=='').join(' ').trim()).filter(Boolean);meta.title=pre.find(t=>/жоспар|план|ктп|\bplan\b/i.test(t)&&t.length<200)||pre.find(t=>/programme|program|syllabus/i.test(t)&&t.length<200)||'';for(let i=0;i<hr;i++){const t=rows[i].filter(c=>c!=='').join(' ').trim();if(!t||t===meta.title)continue;if(false);else if(/^бағыт|^құрылым|^мақсат|^направлен|^структур|^focus|^aim|^overview|^description/i.test(t)||t.length>70)meta.desc+=(meta.desc?' ':'')+t}}
  if(ti<0){const len={};rows.forEach(r=>r.forEach((c,j)=>{if(typeof c==='string'&&c.length>3&&!/^\d+[.)]?$/.test(c))len[j]=(len[j]||0)+c.length}));ti=+Object.entries(len).sort((a,b)=>b[1]-a[1])[0]?.[0]||0}
  let cq=null,lastB='';const out={'1':[],'2':[],'0':[]};out['3']=[];out['4']=[];out.meta=meta;
  rows.forEach((r,i)=>{if(i<=hr)return;const joined=r.filter(c=>c!=='').join(' ');if(!joined)return;
   const nonEmpty=r.filter(c=>c!=='');const q=kQof(joined);
   if(q&&(nonEmpty.length<=2||joined.length<60)&&!(hi>=0&&/^\d+$/.test(String(r[hi]??''))&&!/тоқсан|четверт/i.test(String(r[ti]??'')))){cq=q;return}
   let t=String(r[ti]??'').trim();if(!t&&nonEmpty.length===1)t=String(nonEmpty[0]);if(!t||/^\d+([.,]\d+)?$/.test(t))return;
-  if(/^(барлығы|всего|итого|жиыны)/i.test(t))return;
+  if(/^(барлығы|всего|итого|жиыны|total)/i.test(t))return;
+  if(nonEmpty.length===1&&(/^(note|ескерту|ескертпе|примечание)\b/i.test(t)||t.length>140)){meta.desc+=(meta.desc?' ':'')+t;return}
   const hv=hi>=0?parseFloat(String(r[hi]).replace(',','.')):NaN;const sec=(nonEmpty.length===1&&!/^\d/.test(String(r[0]??'')))||(bi<0&&/бөлім|раздел|модуль/i.test(t)&&!(hv>0));
   if(bi>=0&&String(r[bi]??'').trim())lastB=String(r[bi]).trim();
   const item=sec?{t,sec:true}:{t,h:hv>0&&hv<20?hv:1,d:di>=0?kDate(r[di]):'',done:false,...(bi>=0&&lastB?{b:lastB}:{}),...(gi>=0&&String(r[gi]??'').trim()?{g:String(r[gi]).trim()}:{}),...(ri>=0&&String(r[ri]??'').trim()?{r:String(r[ri]).trim()}:{})};
