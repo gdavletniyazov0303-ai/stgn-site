@@ -214,6 +214,14 @@ td.jc{cursor:pointer}td.jc:hover{background:#EEF7F8}
 .ktt .kckb{margin:0 auto}.ktt tr.dn .kckb{background:#1E8C8C;border-color:#1E8C8C}
 .ktv{display:inline-flex;border:1.5px solid #C6E4E9;border-radius:10px;padding:3px;background:#fff}.ksubj .ktv button{border:0;padding:6px 12px;border-radius:7px;font-size:13px;box-shadow:none;background:transparent}.ksubj .ktv button.on{background:#12324A;color:#fff}
 @media(max-width:760px){.ktt thead{display:none}.ktt,.ktt tbody,.ktt tr,.ktt td{display:block;width:auto}.ktt tr{position:relative;padding:12px 12px 12px 56px;border-bottom:1px solid #E6F1F4}.ktt td{border:0;padding:2px 0;min-width:0!important}.ktt td.c{position:absolute;left:12px;top:12px;width:auto}.ktt td.n{position:absolute;left:14px;top:48px;width:28px;font-size:12px;color:var(--mut)}.ktt td.t{font-weight:600;font-size:14.5px}.ktt td[data-l]:not(.t)::before{content:attr(data-l);display:block;font-size:11px;font-weight:700;color:var(--mut);margin-top:6px;text-transform:uppercase;letter-spacing:.3px}.ktt td.b{order:-1}.ktt tr.sec{padding-left:12px}.ktt td.d:empty,.ktt td.g:empty,.ktt td.b:empty{display:none}}
+.pdfpg{background:#fff;color:#12324A;font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:30px 40px 22px;box-sizing:border-box;display:flex;flex-direction:column;position:relative}
+.pdfh{display:flex;align-items:center;gap:10px;border-bottom:2.5px solid #1E8C8C;padding-bottom:9px}.pdfh svg{width:30px;height:30px;flex:none}.pdfh b{display:block;font-size:14px;color:#0E4D4F;letter-spacing:.4px;line-height:1.1}.pdfh span{font-size:10.5px;color:#5B7380}.pdfh i{margin-left:auto;font-style:normal;font-size:11px;color:#5B7380;max-width:55%;text-align:right;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pdfb{flex:1;min-height:0;overflow:hidden;padding-top:14px}
+.pdff{display:flex;justify-content:space-between;border-top:1px solid #D3E7EC;padding-top:7px;font-size:10.5px;color:#7A929C}
+.pdft h1{font-size:23px;margin:2px 0 4px;line-height:1.25}.pdft p{margin:0 0 6px;font-size:12.5px;color:#5B7380}
+.pdfs h2{font-size:15px;margin:14px 0 7px;color:#12324A;line-height:1.3}.pdfs h2 small{font-weight:500;color:#7A929C;font-size:12px}.pdfs p{font-size:12.5px;line-height:1.55;margin:0 0 6px;white-space:pre-line;color:#34505F}
+.pdftb{width:100%;border-collapse:collapse;font-size:11.5px;line-height:1.4}.pdftb th{background:#1E8C8C;color:#fff;text-align:left;font-weight:700;padding:7px 8px;font-size:11px}.pdftb td{padding:6px 8px;border-bottom:1px solid #E1EEF1;vertical-align:top}.pdftb tbody tr:nth-child(even) td{background:#F7FBFC}.pdftb td.nw{white-space:nowrap}.pdftb td.ok{color:#1E8C8C;font-weight:700;text-align:center}
+.pdftb tr.sec td{background:#E2F3F3!important;color:#0F5E5E;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.3px}
 .ksubj{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.ksubj button{font:inherit;font-size:14px;font-weight:600;background:#fff;border:1.5px solid #C6E4E9;border-radius:10px;padding:8px 14px;color:var(--mut);cursor:pointer}.ksubj button.on{color:var(--ink);border-color:#1E8C8C;box-shadow:0 0 0 2px #1E8C8C22}.ksubj button.add{border-style:dashed;color:#1E8C8C;background:transparent}.ksubj .kyr{color:#1E8C8C}.ksubj .kyr.on{background:#12324A;color:#fff;border-color:#12324A;box-shadow:none}
 .kqc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
 .kqcard{font:inherit;color:inherit;text-align:left;background:#fff;border:1.5px solid #C6E4E9;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;cursor:pointer;min-width:0}.kqcard:hover{border-color:#1E8C8C}.kqcard.on{border-color:#1E8C8C;box-shadow:0 0 0 3px #1E8C8C22}.kqcard .mring{width:60px;height:60px;flex:none}.kqcard b{display:block;font-size:15px}.kqcard small{color:var(--mut);font-size:12px;display:block;margin-top:2px}.know{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;color:#1E8C8C;background:#E2F3F3;border-radius:6px;padding:2px 6px}
@@ -520,7 +528,7 @@ const ACT_W={teach:20,attend:20,speaker:15,signal:15,intensive:10,consult:20};
 const KPI_DEF=ACTS.map(a=>({k:a.k,l:a.l,w:ACT_W[a.k],f:`Атқарылғаны ÷ норма × 100% (ең көбі 100%). ${a.f}`,src:'Есептер, кесте, бақылаулар',fr:a.q?'Тоқсан сайын':'Ай сайын'}));
 const rtype=r=>r.act?ACTL[r.act]||r.act:L(r.type);
 const ACT_OK=['Submitted','Under Review','Approved'];
-const LIBS={mammoth:'https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js',xlsx:'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',jspdf:'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',h2c:'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'};
+const LIBS={exceljs:'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js',mammoth:'https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js',xlsx:'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',jspdf:'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',h2c:'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'};
 
 /* ---------- state ---------- */
 const S={risks:[],documents:[],okr:[],reviews:[],contacts:[],ai:[],kpiCfg:{},sample:null,schools:[],projects:[],tasks:[],events:[],reports:[],materials:[],pd:[],trainees:[],observations:[],journal:[],plans:[],ktp:[],todos:[],jDraft:{},jSt:'',requests:[],notes:[],activity:[],travel:{pairs:{}},settings:{},loaded:{},uid:null,me:null,profile:null,owner:false,db:null,user:null,assets:null,dl:null,myReq:null,stage:'boot',msg:'',
@@ -1484,22 +1492,53 @@ function buildDoc(){
  if(t==='Project Report')return docProject(f.anId);if(t==='Teacher Performance Report')return docTeacher(f.anId,f.sumPer);if(t==='Methodist Monthly Report')return docMonthly(f.anId,range(f.sumPer||'month'),f.sumPer||'month');if(t==='School Activity Report')return docSchool(f.anId,f.sumPer);
  if(t==='KPI Report')return docKPI(f.sumPer);if(t==='OKR Report')return docOKR();return docMgmt(f.sumPer);
 }
-const renderDoc=d=>`<h2 style="font-size:24px">${esc(d.title)}</h2>${d.sub?`<p class="mut">${esc(d.sub)}</p>`:''}${d.sections.map(s=>`<h3 style="margin:18px 0 8px">${esc(s.h)}</h3>${s.text!=null?`<p>${esc(s.text)}</p>`:s.rows&&s.rows.length?`<div class="scroll"><table class="tbl"><thead><tr>${s.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(L(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="mut">Дерек жоқ.</p>'}`).join('')}`;
-const docText=d=>T([d.title,d.sub||'','',...d.sections.flatMap(s=>[T(s.h).toUpperCase(),...(s.text!=null?[s.text]:s.rows&&s.rows.length?s.rows.map(r=>'• '+r.map(L).join(' · ')):['дерек жоқ']),''])].join('\n').split('\n').map(T).join('\n'));
+const renderDoc=d=>`<h2 style="font-size:24px">${esc(d.title)}</h2>${d.sub?`<p class="mut">${esc(d.sub)}</p>`:''}${d.sections.filter(s=>!s.pb&&!(s.hideH&&s.rows&&false)).map(s=>`<h3 style="margin:18px 0 8px">${esc(s.h)}</h3>${s.text!=null?`<p>${esc(s.text)}</p>`:s.rows&&s.rows.length?`<div class="scroll"><table class="tbl"><thead><tr>${s.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(L(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="mut">Дерек жоқ.</p>'}`).join('')}`;
+const docText=d=>T([d.title,d.sub||'','',...d.sections.filter(s=>!s.pb).flatMap(s=>[T(s.h).toUpperCase(),...(s.text!=null?[s.text]:s.rows&&s.rows.length?s.rows.map(r=>'• '+r.map(L).join(' · ')):['дерек жоқ']),''])].join('\n').split('\n').map(T).join('\n'));
 const fname=d=>'rslc-'+d.title.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'').slice(0,60).toLowerCase()+'-'+today();
 async function exportDoc(d,fmt){
  if(!S.dl){toast('Бұл көріністе файл жүктеп алу қолжетімсіз. «Көшіру» батырмасын қолданыңыз.',1);return}
  try{
-  if(fmt==='csv'){const rows=[[d.title],[d.sub||''],[]];for(const s of d.sections){rows.push([s.h]);if(s.text!=null)rows.push([s.text]);else if(s.rows?.length){rows.push(s.head);rows.push(...s.rows)}rows.push([])}await S.dl.save({filename:fname(d)+'.csv',data:csv(rows)});return}
-  if(fmt==='xlsx'){toast('Excel файлы дайындалып жатыр…');await lib('xlsx');const X=window.XLSX;const wb=X.utils.book_new();const used={'Жиынтық':1};
-   X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([[d.title],[d.sub||''],[],...d.sections.filter(s=>s.text!=null).map(s=>[s.h,s.text])]),'Жиынтық');
-   for(const s of d.sections.filter(s=>s.rows)){let n=s.h.replace(/[\[\]:*?\/\\]/g,' ').slice(0,28).trim()||'Кесте';while(used[n])n=n.slice(0,26)+'_'+(used[n]++);used[n]=1;const ws=X.utils.aoa_to_sheet([s.head,...s.rows]);ws['!cols']=s.head.map((h,i)=>({wch:Math.min(60,Math.max(10,...[h,...s.rows.map(r=>r[i])].map(c=>String(c??'').length)))}));X.utils.book_append_sheet(wb,ws,n)}
-   const buf=X.write(wb,{bookType:'xlsx',type:'array'});await S.dl.save({filename:fname(d)+'.xlsx',data:new Blob([buf])});return}
-  if(fmt==='pdf'){toast('PDF дайындалып жатыр…');await lib('h2c');await lib('jspdf');
-   const box=document.createElement('div');box.className='paper';box.style.cssText='position:absolute;left:-10000px;top:0;width:820px;padding:28px';box.innerHTML=renderDoc(d);document.body.appendChild(box);
-   try{await document.fonts?.ready;const cv=await window.html2canvas(box,{scale:2,backgroundColor:'#ffffff'});const {jsPDF}=window.jspdf;const pdf=new jsPDF('p','mm','a4');const W=190,pxmm=cv.width/W,ph=Math.floor(277*pxmm);
-    for(let y=0,i=0;y<cv.height;y+=ph,i++){const c=document.createElement('canvas');c.width=cv.width;c.height=Math.min(ph,cv.height-y);c.getContext('2d').drawImage(cv,0,y,cv.width,c.height,0,0,cv.width,c.height);if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',10,10,W,c.height/pxmm)}
-    await S.dl.save({filename:fname(d)+'.pdf',data:pdf.output('blob')})}finally{box.remove()}}
+  if(fmt==='csv'){const rows=[[d.title],[d.sub||''],[]];for(const s of d.sections.filter(s=>!s.pb)){rows.push([s.h]);if(s.text!=null)rows.push([s.text]);else if(s.rows?.length){rows.push(s.head);rows.push(...s.rows)}rows.push([])}await S.dl.save({filename:fname(d)+'.csv',data:csv(rows)});return}
+  if(fmt==='xlsx'){toast('Excel файлы дайындалып жатыр…');await lib('exceljs');const wb=new window.ExcelJS.Workbook();wb.creator='RSLC';
+   const TEAL='FF1E8C8C',INK='FF12324A',ZEBRA='FFF7FBFC',SEC='FFE2F3F3',thin={style:'thin',color:{argb:'FFC6E4E9'}},brd={top:thin,left:thin,bottom:thin,right:thin},WH={argb:'FFFFFFFF'};
+   const used={};const nm=h=>{let n=String(h||'Кесте').replace(/[\[\]:*?\/\\]/g,' ').slice(0,28).trim()||'Кесте';const b=n;let i=2;while(used[n.toLowerCase()])n=b.slice(0,24)+' '+(i++);used[n.toLowerCase()]=1;return n};
+   const W=h=>{const x=String(h).toLowerCase();if(/^(№|no\.?)$/.test(x))return 6;if(/өтті|сағат|^күні|kpi|жоспар қойылды/.test(x))return 11;if(/мақсат|нәтиже|objective|outcome/.test(x))return 46;if(/тақырып|topic/.test(x))return 36;if(/бөлім|unit|ұстаз|методист/.test(x))return 26;return null};
+   const head2=(ws,cols,h)=>{ws.mergeCells(1,1,1,cols);const c=ws.getCell(1,1);c.value=T(d.title);c.font={bold:true,size:15,color:WH};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:INK}};c.alignment={vertical:'middle',indent:1};ws.getRow(1).height=30;
+    ws.mergeCells(2,1,2,cols);const c2=ws.getCell(2,1);c2.value=[h,d.sub,'RSLC · Мәнді түсінуге жол'].filter(Boolean).map(T).join('  ·  ');c2.font={size:10,color:{argb:'FF5B7380'}};c2.alignment={wrapText:true,vertical:'middle',indent:1};ws.getRow(2).height=String(c2.value).length>150?40:22};
+   {const ws=wb.addWorksheet('Жиынтық',{views:[{showGridLines:false}],pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,paperSize:9}});ws.getColumn(1).width=34;ws.getColumn(2).width=100;head2(ws,2,'');let r=4;
+    for(const sx of d.sections.filter(x=>x.text!=null&&!x.pb)){const a=ws.getCell(r,1),b=ws.getCell(r,2);a.value=T(sx.h||'');a.font={bold:true,color:{argb:INK}};a.alignment={vertical:'top',wrapText:true};b.value=String(sx.text);b.alignment={wrapText:true,vertical:'top'};ws.getRow(r).height=Math.min(400,15*Math.max(Math.ceil(String(sx.text).length/105),String(sx.text).split('\n').length)+6);r++}
+    const tabs=d.sections.filter(x=>x.rows);if(tabs.length){r++;ws.getCell(r,1).value='Парақтар';ws.getCell(r,1).font={bold:true,color:{argb:TEAL}};r++;}
+    d._sheets=[];}
+   for(const sx of d.sections.filter(x=>x.rows)){const cols=sx.head.length;const sn2=nm(sx.sheet||sx.h);const ws=wb.addWorksheet(sn2,{views:[{state:'frozen',ySplit:4,showGridLines:false}],pageSetup:{orientation:cols>5?'landscape':'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0,paperSize:9,margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2}},headerFooter:{oddFooter:'&LRSLC&R&P / &N'}});
+    head2(ws,cols,sx.h);const hr=ws.getRow(4);sx.head.forEach((h,ci)=>{const c=hr.getCell(ci+1);c.value=T(h);c.font={bold:true,color:WH};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:TEAL}};c.alignment={vertical:'middle',wrapText:true,horizontal:ci===0?'center':'left'};c.border=brd});hr.height=30;
+    const wid=sx.head.map((h,ci)=>W(h)||Math.min(48,Math.max(10,...[h,...sx.rows.map(rr=>rr[ci])].map(c=>String(c??'').length+2))));wid.forEach((w,ci)=>ws.getColumn(ci+1).width=w);
+    sx.rows.forEach((row,ri)=>{const rn=5+ri,r=ws.getRow(rn);const ne=row.filter(v=>v!==''&&v!=null);
+     if(ne.length===1&&(row[0]===''||row[0]==null)&&cols>2){ws.mergeCells(rn,1,rn,cols);const c=r.getCell(1);c.value=L(ne[0]);c.font={bold:true,color:{argb:'FF0F5E5E'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:SEC}};c.border=brd;c.alignment={indent:1,vertical:'middle'};r.height=20;return}
+     let lines=1;row.forEach((v,ci)=>{const c=r.getCell(ci+1);const val=v==null?'':(typeof v==='number'?v:L(v));c.value=val;const short=String(val).length<=4;c.alignment={vertical:'top',wrapText:true,horizontal:short&&(ci===0||/^(✓|\d+([.,]\d+)?%?)$/.test(String(val)))?'center':'left'};c.border=brd;if(ri%2)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:ZEBRA}};if(String(val)==='✓')c.font={bold:true,color:{argb:TEAL}};lines=Math.max(lines,Math.ceil(String(val).length/(wid[ci]*1.15)))});r.height=Math.max(18,15*lines+4)});
+    ws.autoFilter={from:{row:4,column:1},to:{row:4,column:cols}}}
+   const buf=await wb.xlsx.writeBuffer();await S.dl.save({filename:fname(d)+'.xlsx',data:new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})});return}
+  if(fmt==='pdf'){toast('PDF дайындалып жатыр…');await lib('h2c');await lib('jspdf');try{await document.fonts?.ready}catch(e){}
+   const land=d.landscape??d.sections.some(x=>x.head&&x.head.length>5);const PW=land?1123:794,PH=land?794:1123;
+   const host=document.createElement('div');host.style.cssText='position:absolute;left:-30000px;top:0';document.body.appendChild(host);const pages=[];
+   const newPage=()=>{const pg=document.createElement('div');pg.className='pdfpg';pg.style.width=PW+'px';pg.style.height=PH+'px';pg.innerHTML=`<div class="pdfh">${LOGO_SVG}<div><b>RSLC</b><span>Мәнді түсінуге жол</span></div><i>${esc(T(d.title))}</i></div><div class="pdfb"></div><div class="pdff"><span>RSLC · ${esc(fmtS(today()))}</span><span class="pn"></span></div>`;host.appendChild(pg);pages.push(pg);return pg.querySelector('.pdfb')};
+   let body=newPage();const fits=()=>body.scrollHeight<=body.clientHeight+1;
+   const add=el=>{body.appendChild(el);if(!fits()&&body.children.length>1){el.remove();body=newPage();body.appendChild(el)}return el};
+   const t0=document.createElement('div');t0.className='pdft';t0.innerHTML=`<h1>${esc(T(d.title))}</h1>${d.sub?`<p>${esc(T(d.sub))}</p>`:''}`;add(t0);
+   for(const sx of d.sections){
+    if(sx.pb){if(body.children.length)body=newPage();continue}
+    if(sx.text!=null){const e=document.createElement('div');e.className='pdfs';e.innerHTML=`${sx.h?`<h2>${esc(T(sx.h))}</h2>`:''}<p>${esc(String(sx.text))}</p>`;add(e);continue}
+    if(!sx.rows||!sx.rows.length){const e=document.createElement('div');e.className='pdfs';e.innerHTML=`${sx.h?`<h2>${esc(T(sx.h))}</h2>`:''}<p class="mut">Дерек жоқ.</p>`;add(e);continue}
+    const mk=cont=>{const w=document.createElement('div');w.className='pdfs';w.innerHTML=`${sx.h&&(!sx.hideH||cont)?`<h2>${esc(T(sx.h))}${cont?' <small>· жалғасы</small>':''}</h2>`:''}<table class="pdftb"><thead><tr>${sx.head.map(h=>`<th>${esc(T(h))}</th>`).join('')}</tr></thead><tbody></tbody></table>`;return w};
+    let w=mk(false);body.appendChild(w);let tb=w.querySelector('tbody');
+    for(const row of sx.rows){const tr=document.createElement('tr');const ne=row.filter(v=>v!==''&&v!=null);
+     if(ne.length===1&&(row[0]===''||row[0]==null)&&sx.head.length>2){tr.className='sec';tr.innerHTML=`<td colspan="${sx.head.length}">${esc(L(ne[0]))}</td>`}
+     else tr.innerHTML=row.map(c=>{const v=c==null?'':L(c);return `<td class="${String(v).length<=6?'nw':''}${String(v)==='✓'?' ok':''}">${esc(String(v))}</td>`}).join('');
+     tb.appendChild(tr);if(!fits()){tr.remove();if(!tb.children.length){w.remove();body=newPage();w=mk(false)}else{body=newPage();w=mk(true)}body.appendChild(w);tb=w.querySelector('tbody');tb.appendChild(tr)}}
+   }
+   pages.forEach((pg,i)=>pg.querySelector('.pn').textContent=`${i+1} / ${pages.length}`);
+   try{const {jsPDF}=window.jspdf;const pdf=new jsPDF(land?'l':'p','mm','a4');const mw=land?297:210,mh=land?210:297;
+    for(let i=0;i<pages.length;i++){if(pages.length>3)toast(`PDF: ${i+1} / ${pages.length} бет…`);const cv=await window.html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',logging:false});if(i)pdf.addPage('a4',land?'l':'p');pdf.addImage(cv.toDataURL('image/jpeg',0.9),'JPEG',0,0,mw,mh)}
+    await S.dl.save({filename:fname(d)+'.pdf',data:pdf.output('blob')})}finally{host.remove()}}
  }catch(e){toast(e?.code==='declined'?'Жүктеу тоқтатылды':'Экспорт сәтсіз: '+(e?.message||e?.code||''),1)}
 }
 VIEWS.analytics=()=>{
@@ -1976,10 +2015,10 @@ const kOwner=()=>ktpCur().tid||myId();
 function ktpCur(){const isM=isMgr()&&!TEACHER_ROLES.includes((S.members.find(m=>m.id===myId())||{}).role);const tid=isM?(S.f.ktpT||''):myId();const list=ktpOf(tid);const k=list.find(x=>x.id===S.f.ktpC)||list[0];return {isM,tid,list,k,q:S.f.ktpQ||kQnow()}}
 
 function docKTPAll(){const st=kpiStaff();const Q=['1','2','3','4'];const sum=[],secs=[];
- for(const m of st){const ls=ktpOf(m.id);if(!ls.length){sum.push([m.name,'—','енгізілмеген','','','','']);continue}
+ for(const m of st){const ls=ktpOf(m.id);if(!ls.length){sum.push([m.name,'КТП енгізілмеген','—','—','—','—','—']);continue}
   for(const k of ls){let D=0,T=0;const qs=Q.map(q=>{const [d,t]=kStat(k,q);D+=d;T+=t;return t?`${d}/${t}`:'—'});sum.push([m.name,k.subject+(k.cls?' · '+k.cls:''),...qs,T?`${D}/${T}`:'—']);
-   const o=docKTPOne(k);secs.push({h:`${m.name.split(' ').slice(0,2).join(' ')} — ${k.subject}${k.cls?' '+k.cls:''}`,text:o.title+(k.desc?' · '+k.desc:'')});secs.push({h:`${m.name.split(' ').slice(0,2).join(' ')} — ${k.subject}${k.cls?' '+k.cls:''} · кесте`,head:o.head,rows:o.rows})}}
- return {title:'Барлық ұстаздардың КТП-сы',sub:`${kYear()} оқу жылы · ${st.length} ұстаз · жүктелген күні ${fmtS(today())}`,sections:[{h:'Жиынтық',text:'Әр ұстаздың пәні мен тоқсандары бойынша өтілген / барлық тақырып саны. Әрі қарай — әр пәннің толық КТП-сы.'},{h:'КТП жиынтығы',head:['Ұстаз','Пән / сынып','1 тоқсан','2 тоқсан','3 тоқсан','4 тоқсан','Жыл бойы'],rows:sum},...secs]}}
+   const o=docKTPOne(k);const nm2=`${m.name} — ${k.subject}${k.cls?' · '+k.cls:''}`;secs.push({pb:true});secs.push({h:nm2,text:o.title+(k.desc?'\n\n'+k.desc:'')+`\n\n${o.n} сабақ · өтілгені: ${o.rows.filter(r=>r[r.length-1]==='✓').length}`});secs.push({h:nm2,hideH:true,sheet:`${m.name.split(' ').slice(0,2).join(' ')} ${k.subject}`,head:o.head,rows:o.rows})}}
+ return {title:'Барлық ұстаздардың КТП-сы',sub:`${kYear()} оқу жылы · ${st.length} ұстаз · жүктелген күні ${fmtS(today())}`,sections:[{h:'Түсіндірме',text:'Бірінші кестеде әр ұстаздың пәні және тоқсандар бойынша өтілген / барлық сабақ саны. Әрі қарай әр ұстаздың толық КТП-сы жеке беттен басталады.'},{h:'КТП жиынтығы',head:['Ұстаз','Пән / сынып','1 тоқсан','2 тоқсан','3 тоқсан','4 тоқсан','Жыл бойы'],rows:sum},...secs]}}
 function docPlansAll(mon){const st=kpiStaff();const [y,mm]=mon.split('-').map(Number);const rg=monRange(mon);const lbl=`${JMON[mm-1]} ${y}`;
  const N=x=>x==null||x===''?'—':x;
  const plan=st.map(m=>{const p=planOf(m.id,mon);return [m.name,...ACTS.map(a=>p?N(p.norms?.[a.k]):'—'),p?'иә':'жоқ']});
